@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instituto Maxwel Martins — Mentoria, Supervisão, Atendimento e E-books</title>
+<meta name="description" content="Mentoria e supervisão para psicólogos, atendimento psicológico, consultoria de carreira e acadêmica e catálogo de e-books. Turmas de janeiro abertas.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0B2A4A;--navy2:#071D35;--gold:#C9A227;--gold2:#E8C65A;--teal:#0E7C7B;--teal2:#35B5AC;--ink:#16283C;--mut:#52657A;--line:#E3E9F0;--bg:#FDFCF8}
+html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg)}
+.sans,nav,.btn,.eyebrow,.badge,.book p,.book-foot,.field label,.field input,.field select,.field textarea,.topbar,.strip,.card p,.check li,.faq p,.foot-note,.cov-tag,.cov-author{font-family:Arial,Helvetica,sans-serif}
+section{position:relative;padding:84px 6vw;overflow:hidden;background:
+ radial-gradient(560px 380px at -80px -60px,rgba(201,162,39,.38),transparent 65%),
+ radial-gradient(620px 420px at calc(100% + 90px) -70px,rgba(14,124,123,.34),transparent 65%),
+ radial-gradient(560px 380px at -90px calc(100% + 70px),rgba(11,42,74,.30),transparent 65%),
+ radial-gradient(620px 420px at calc(100% + 80px) calc(100% + 80px),rgba(232,198,90,.32),transparent 65%),#fff}
+section.alt{background:radial-gradient(560px 380px at -80px -60px,rgba(14,124,123,.36),transparent 65%),radial-gradient(620px 420px at calc(100% + 90px) -70px,rgba(201,162,39,.40),transparent 65%),radial-gradient(560px 380px at -90px calc(100% + 70px),rgba(232,198,90,.34),transparent 65%),radial-gradient(620px 420px at calc(100% + 80px) calc(100% + 80px),rgba(11,42,74,.32),transparent 65%),#FBF8F0}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.topbar{background:linear-gradient(90deg,var(--navy2),var(--navy) 45%,var(--teal));color:#fff;text-align:center;padding:11px 16px;font-size:14px;font-weight:700;letter-spacing:.06em}
+.topbar b{color:var(--gold2)}
+header{display:flex;align-items:center;gap:18px;padding:16px 6vw;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,var(--navy),var(--teal));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;position:relative;flex:none}
+.logo:after{content:"";position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #fff}
+.brand h1{font-size:25px;color:var(--navy);line-height:1.05}
+.brand span{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:700}
+nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:700}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--navy)}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:2px solid var(--navy)}
+.btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));border-color:var(--gold);color:#241a00}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.teal{background:var(--teal);border-color:var(--teal)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:#EEF5F5;border:1.5px solid #BFE0DE;color:var(--navy);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.12em}
+.eyebrow:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+h2{font-size:clamp(34px,4.4vw,54px);color:var(--navy);line-height:1.12;margin:22px 0 16px}
+.lead{font-family:Arial,sans-serif;font-size:19px;line-height:1.65;color:var(--mut);max-width:820px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:64px}
+.hero h2{font-size:clamp(40px,5.2vw,68px)}
+.hero h2 em{color:var(--teal);font-style:italic}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.badge{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.badge:before{content:"● ";color:var(--gold);font-size:11px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 20px}
+.hero small{font-family:Arial,sans-serif;color:var(--mut);font-size:15px}
+.arch{border-radius:260px 260px 28px 28px;background:linear-gradient(165deg,var(--navy) 0%,#103A63 55%,var(--teal) 130%);color:#fff;padding:56px 44px 44px;min-height:620px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(11,42,74,.28)}
+.arch:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,198,90,.55),transparent 65%);top:-140px;right:-120px}
+.arch .mono{width:110px;height:110px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font-size:42px;margin:6px auto 24px;position:relative;background:rgba(255,255,255,.06)}
+.arch h3{text-align:center;font-size:31px;line-height:1.25;position:relative}
+.arch p{text-align:center;font-family:Arial,sans-serif;color:#D7E4F2;line-height:1.6;margin:16px 0 26px;position:relative}
+.arch .rows{display:grid;gap:12px;position:relative}
+.arch .rows div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:15px 20px;font-family:Arial,sans-serif;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+.arch .rows b{color:var(--gold2)}
+.strip{background:var(--navy);color:#fff;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:34px 20px;text-align:center;gap:10px}
+.strip strong{font-family:Georgia,serif;font-size:32px;display:block;color:var(--gold2)}
+.strip span{font-size:15px;color:#C9D8EA}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:34px 30px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+.card .icon{width:72px;height:72px;border-radius:20px;background:#EEF5F5;display:grid;place-items:center;font-size:36px;color:var(--navy);margin-bottom:20px}
+.card h3{font-size:27px;color:var(--navy);line-height:1.25;margin-bottom:12px}
+.card p{font-size:16.5px;line-height:1.65;color:var(--mut)}
+.tag{display:inline-block;margin-top:20px;background:var(--teal);color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;padding:8px 16px;border-radius:999px}
+.tag.gold{background:var(--gold);color:#241a00}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:40px;overflow:hidden;position:relative}
+.panel.dark{background:linear-gradient(150deg,var(--navy),#0E3A5F 60%,var(--teal));color:#fff;border:none}
+.panel.dark h3,.panel.dark p{color:#fff}.panel.dark p{color:#D7E4F2}
+.panel h3{font-size:34px;color:var(--navy);line-height:1.2;margin-bottom:14px}
+.panel p{font-family:Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--mut)}
+.check{list-style:none;margin:22px 0;display:grid;gap:13px}
+.check li{font-size:16.5px;padding-left:38px;position:relative;line-height:1.45}
+.check li:before{content:"✓";position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:#E2F1F0;color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:15px}
+.big-num{font-size:74px;color:var(--gold);line-height:1}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px}
+.book{background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/4.6;color:#fff;padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.14);right:-90px;bottom:-90px}
+.cov-tag{font-size:11px;font-weight:700;letter-spacing:.16em;background:rgba(255,255,255,.18);align-self:flex-start;padding:6px 12px;border-radius:999px}
+.cov-icon{font-size:54px;margin:auto 0 8px}
+.cov-title{font-size:24px;font-weight:700;line-height:1.22}
+.cov-author{font-size:11.5px;letter-spacing:.1em;opacity:.85;margin-top:12px;text-transform:uppercase}
+.book-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.book h3{font-size:20px;color:var(--navy);line-height:1.3}
+.book p{font-size:14.5px;line-height:1.55;color:var(--mut);flex:1}
+.book-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.book-foot strong{font-family:Georgia,serif;font-size:23px;color:var(--navy)}
+.book-foot a{color:var(--teal);font-weight:700;text-decoration:none;font-size:14.5px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:30px 26px}
+.step b{font-size:58px;color:#D9C47A;line-height:1}
+.step h3{font-size:22px;color:var(--navy);margin:14px 0 10px}
+.step p{font-family:Arial,sans-serif;font-size:15.5px;line-height:1.6;color:var(--mut)}
+.faq{display:grid;gap:16px;margin-top:36px}
+.faq div{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px 32px}
+.faq h3{font-size:21px;color:var(--navy);margin-bottom:8px}
+.faq p{font-size:16px;line-height:1.6;color:var(--mut)}
+.formsec{background:radial-gradient(620px 420px at -80px -60px,rgba(201,162,39,.45),transparent 65%),radial-gradient(620px 420px at calc(100% + 90px) calc(100% + 70px),rgba(14,124,123,.55),transparent 65%),var(--navy2)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.formsec h2{color:#fff}.formsec .lead{color:#C9D8EA}
+.formsec .eyebrow{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.info-rows{display:grid;gap:14px;margin-top:32px}
+.info-rows div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px 24px;color:#D7E4F2;font-family:Arial,sans-serif;font-size:16px;line-height:1.55}
+.info-rows b{color:#fff;display:block;font-size:18px;margin-bottom:4px}
+form{background:#fff;border-radius:30px;padding:38px}
+form h3{font-size:30px;color:var(--navy);margin-bottom:8px}
+form>p{font-family:Arial,sans-serif;color:var(--mut);font-size:15.5px;line-height:1.55;margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:14px;background:#FBF8F0;font-size:16px;color:var(--ink)}
+.field textarea{min-height:92px;resize:vertical}
+form button{width:100%;padding:18px;border:none;border-radius:999px;background:linear-gradient(120deg,var(--teal),#0A5E5D);color:#fff;font-family:Arial,sans-serif;font-size:18px;font-weight:700;cursor:pointer}
+footer{background:var(--navy2);color:#C9D8EA;padding:64px 6vw 40px}
+.foot{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between}
+footer h3{color:#fff;font-size:28px;margin-bottom:10px}
+footer p,footer a{font-family:Arial,sans-serif;font-size:16px;line-height:1.7;color:#C9D8EA;text-decoration:none}
+.foot-note{max-width:1240px;margin:36px auto 0;border-top:1px solid rgba(255,255,255,.16);padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14.5px}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;background:linear-gradient(120deg,var(--teal),var(--gold));color:#fff;font-family:Arial,sans-serif;font-weight:700;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 34px rgba(11,42,74,.35)}
+@media(max-width:980px){nav{display:none}.hero,.split,.formgrid{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr 1fr}.books{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}.arch{min-height:0}}
+@media(max-width:560px){.grid3,.steps,.books{grid-template-columns:1fr}section{padding:60px 20px}form{padding:28px 22px}.brand h1{font-size:20px}}
+</style></head><body>
+<div class="topbar">TURMAS DE JANEIRO ABERTAS &nbsp;·&nbsp; <b>mentoria e supervisão</b> &nbsp;·&nbsp; online e presencial &nbsp;·&nbsp; individual e em grupo</div>
+<header><div class="logo">MM</div><div class="brand"><h1>Instituto Maxwel Martins</h1><span>MENTORIA · SUPERVISÃO · PSICOLOGIA</span></div>
+<nav><a href="#mentoria">Mentoria</a><a href="#atendimento">Atendimento</a><a href="#consultoria">Consultoria</a><a href="#ebooks">E-books</a><a href="#sobre">Sobre</a></nav>
+<a class="btn gold" href="#contato">Garantir minha vaga</a></header>
+
+<section><div class="wrap hero"><div>
+<span class="eyebrow">MENTORIA &amp; SUPERVISÃO PARA PSICÓLOGOS</span>
+<h2>Sua prática clínica com direção, <em>supervisão</em> e comunidade</h2>
+<p class="lead">Mentoria e supervisão clínica para psicólogos que querem atender com mais segurança, organizar a carreira e crescer sem caminhar sozinhos. Turmas de janeiro abertas — online e presencial, individual e em grupo.</p>
+<div class="badges"><span class="badge">Turmas de janeiro abertas</span><span class="badge">Online e presencial</span><span class="badge">Individual e em grupo</span><span class="badge">Clínica social · 12 vagas</span></div>
+<div class="cta-row"><a class="btn gold" href="#contato">Quero entrar na turma de janeiro</a><a class="btn ghost" href="#ebooks">Ver catálogo de e-books</a></div>
+<small>Maxwel Gonçalves Martins · Psicólogo · CRP 06/98516 · @instituto.maxwel.martins431 · WhatsApp (11) 92628-1135</small>
+</div>
+<div class="arch"><div class="mono">MM</div><h3>Instituto<br>Maxwel Martins</h3>
+<p>Formação, supervisão e cuidado psicológico com profundidade teórica e aplicação prática — da clínica à sala de aula.</p>
+<div class="rows"><div><span>Mentoria &amp; supervisão</span><b>janeiro</b></div><div><span>Atendimento psicológico</span><b>12 vagas sociais</b></div><div><span>Consultoria</span><b>carreira + acadêmica</b></div><div><span>Biblioteca digital</span><b>20 e-books e kits</b></div></div></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="strip">
+<div><strong>Janeiro</strong><span>turmas abertas</span></div><div><strong>Online + presencial</strong><span>individual e em grupo</span></div>
+<div><strong>12 vagas</strong><span>clínica social</span></div><div><strong>20 títulos</strong><span>e-books a partir de R$ 14,99</span></div></div></div></section>
+
+<section class="alt" id="mentoria"><div class="wrap">
+<span class="eyebrow">MENTORIA &amp; SUPERVISÃO</span><h2>Turmas de janeiro: escolha o formato que cabe na sua rotina</h2>
+<p class="lead">Supervisão de casos, discussão clínica e mentoria de carreira para psicólogos em diferentes momentos da trajetória — de quem está começando a quem quer consolidar a clínica.</p>
+<div class="grid3">
+<article class="card"><div class="icon">◈</div><h3>Mentoria individual</h3><p>Encontros um a um para olhar seus casos, suas dúvidas de manejo e os próximos passos da sua prática, com plano construído para o seu momento.</p><span class="tag gold">TURMAS DE JANEIRO</span></article>
+<article class="card"><div class="icon">◎</div><h3>Supervisão em grupo</h3><p>Turmas de supervisão com discussão de casos entre pares, troca de experiências e leitura clínica orientada — aprendizado que só o grupo proporciona.</p><span class="tag">ONLINE E PRESENCIAL</span></article>
+<article class="card"><div class="icon">✦</div><h3>Online ou presencial</h3><p>Participe de onde estiver ou presencialmente. Você escolhe o formato no formulário abaixo e a mensagem chega organizada no WhatsApp do instituto.</p><span class="tag">VAGAS LIMITADAS</span></article>
+</div></div></section>
+
+<section id="atendimento"><div class="wrap">
+<span class="eyebrow">ATENDIMENTO PSICOLÓGICO</span><h2>Cuidado para adolescentes, adultos e idosos</h2>
+<p class="lead">Atendimento psicológico com escuta qualificada para diferentes fases da vida — e um compromisso concreto com o acesso: a clínica social do instituto reserva vagas para quem precisa.</p>
+<div class="split">
+<div class="panel dark"><div class="big-num">12</div><h3>vagas de clínica social</h3><p>Doze vagas de atendimento social para ampliar o acesso ao cuidado psicológico. Se esse é o seu momento, chame no WhatsApp e conte um pouco da sua situação — sem compromisso.</p><div class="cta-row" style="margin-top:26px"><a class="btn gold" href="#contato">Perguntar sobre a clínica social</a></div></div>
+<div class="panel"><h3>Quem o instituto atende</h3><ul class="check">
+<li><b>Adolescentes</b> — identidade, escola, telas, família e emoções</li>
+<li><b>Adultos</b> — ansiedade, relacionamentos, trabalho e limites</li>
+<li><b>Idosos</b> — luto, autonomia, memória afetiva e novos sentidos</li>
+<li>Formato online ou presencial, conforme a sua rotina</li>
+<li>Primeiro contato direto no WhatsApp (11) 92628-1135</li></ul>
+<a class="btn teal" href="#contato">Solicitar atendimento</a></div>
+</div></div></section>
+
+<section class="alt" id="consultoria"><div class="wrap">
+<span class="eyebrow">CONSULTORIA</span><h2>Carreira e vida acadêmica com estratégia</h2>
+<p class="lead">Para psicólogos e estudantes que precisam de direção: posicionamento profissional, produção acadêmica e decisões de carreira tomadas com clareza.</p>
+<div class="split">
+<div class="panel"><h3>Consultoria de carreira</h3><p>Organização da prática clínica, posicionamento, precificação, agenda e crescimento sustentável — sem fórmulas mágicas, com plano realista para o seu contexto.</p><ul class="check"><li>Mapa dos próximos passos da sua clínica</li><li>Posicionamento e comunicação profissional</li><li>Rotina, agenda e sustentabilidade financeira</li></ul><a class="btn" href="#contato">Quero consultoria de carreira</a></div>
+<div class="panel"><h3>Consultoria acadêmica</h3><p>Apoio para trabalhos, projetos de pesquisa, escrita científica e trajetória acadêmica em psicologia — do TCC à pós-graduação.</p><ul class="check"><li>Tema, problema e desenho do trabalho</li><li>Escrita e organização do texto científico</li><li>Preparação para bancas e apresentações</li></ul><a class="btn" href="#contato">Quero consultoria acadêmica</a></div>
+</div></div></section>
+
+<section id="ebooks"><div class="wrap">
+<span class="eyebrow">BIBLIOTECA DO INSTITUTO</span><h2>Catálogo de e-books, um a um</h2>
+<p class="lead">Vinte títulos e kits sobre amor, parentalidade, escola, telas, dinheiro, limites e saúde mental — escritos para profissionais, pais, educadores e para quem busca se entender melhor. Toque em “Quero este” e peça direto no WhatsApp.</p>
+<div class="books"><article class="book"><div class="cover" style="background:linear-gradient(150deg,#7a1f3d,#c94f6d)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">♥</span><span class="cov-title">Psicopatologias do Amor</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Psicopatologias do Amor</h3><p>Amor, vínculos e os padrões que se repetem nos relacionamentos.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Psicopatologias%20do%20Amor%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#0b2a4a,#1b7f7a)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">⌂</span><span class="cov-title">Parentalidade Funcional</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Parentalidade Funcional</h3><p>Criar filhos com presença, limites e vínculo — sem culpa paralisante.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Parentalidade%20Funcional%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#14532d,#7fb069)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">✿</span><span class="cov-title">Depressão, Ansiedade e Nutrição</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Depressão, Ansiedade e Nutrição</h3><p>O que a alimentação tem a ver com humor, energia e saúde mental.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Depressão,%20Ansiedade%20e%20Nutrição%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#0b2a4a,#2a7fbe)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">✎</span><span class="cov-title">Saúde Mental na Escola</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Saúde Mental na Escola</h3><p>Olhar clínico e prático para o sofrimento que aparece na sala de aula.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Saúde%20Mental%20na%20Escola%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#1e1b4b,#6d6fd1)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">▣</span><span class="cov-title">Além das Telas</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Além das Telas</h3><p>Infância, adolescência e o uso de telas sem guerra dentro de casa.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Além%20das%20Telas%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#3d2c00,#c9a227)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">◈</span><span class="cov-title">Psicologia Financeira</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Psicologia Financeira</h3><p>Dinheiro, emoções e as decisões que a mente toma antes da conta.</p><div class="book-foot"><strong>R$ 29,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Psicologia%20Financeira%22%20(R%24%2029,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#5b2333,#c96f4a)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">✋</span><span class="cov-title">Limites, Culpa e Dizer Não</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Limites, Culpa e Dizer Não</h3><p>Aprender a colocar limite sem se sentir uma pessoa ruim por isso.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Limites,%20Culpa%20e%20Dizer%20Não%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#3b1054,#9b5de5)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">∞</span><span class="cov-title">Dependência Emocional</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Dependência Emocional</h3><p>Quando o vínculo vira prisão: reconhecer, entender e se libertar.</p><div class="book-foot"><strong>R$ 14,99</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Dependência%20Emocional%22%20(R%24%2014,99)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#123332,#2a9d8f)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">☾</span><span class="cov-title">Cansaço Emocional</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Cansaço Emocional</h3><p>O esgotamento que não passa com uma noite de sono — e o caminho de volta.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Cansaço%20Emocional%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#111827,#8a6d1f)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">⚖</span><span class="cov-title">Psicologia Criminal</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Psicologia Criminal</h3><p>Mente, comportamento e crime: um olhar psicológico sobre o ato.</p><div class="book-foot"><strong>R$ 14,99</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Psicologia%20Criminal%22%20(R%24%2014,99)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#0f2e4d,#e0a458)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">◐</span><span class="cov-title">Sua Mente Não Desliga</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Sua Mente Não Desliga</h3><p>Pensamento acelerado, ruminação e a dificuldade de descansar de verdade.</p><div class="book-foot"><strong>R$ 19,99</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Sua%20Mente%20Não%20Desliga%22%20(R%24%2019,99)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#22223b,#4a4e69)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">◎</span><span class="cov-title">Dependências Invisíveis</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Dependências Invisíveis</h3><p>As dependências que ninguém vê: celular, aprovação, trabalho e mais.</p><div class="book-foot"><strong>R$ 19,99</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Dependências%20Invisíveis%22%20(R%24%2019,99)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#274156,#c9a227)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">➤</span><span class="cov-title">Caminhos da Parentalidade</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Caminhos da Parentalidade</h3><p>Diferentes jeitos de ser pai e mãe — e o que realmente importa.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Caminhos%20da%20Parentalidade%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#6d3b00,#e07a2f)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">◷</span><span class="cov-title">Minutos que Importam</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Minutos que Importam</h3><p>Pequenos momentos de presença que mudam a relação com os filhos.</p><div class="book-foot"><strong>R$ 29,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Minutos%20que%20Importam%22%20(R%24%2029,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#06281e,#1b9e7a)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">⏻</span><span class="cov-title">Desplugue-se</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Desplugue-se</h3><p>Um convite prático para sair do piloto automático digital.</p><div class="book-foot"><strong>R$ 29,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Desplugue-se%22%20(R%24%2029,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#0b2a4a,#00a6a6)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">✦</span><span class="cov-title">Domine a IA na Educação</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Domine a IA na Educação</h3><p>Inteligência artificial na escola e na clínica, com ética e critério.</p><div class="book-foot"><strong>R$ 19,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Domine%20a%20IA%20na%20Educação%22%20(R%24%2019,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#7a3b00,#e8a13a)"><span class="cov-tag">E-BOOK</span><span class="cov-icon">☀</span><span class="cov-title">Saúde Mental na Infância e Adolescência</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Saúde Mental na Infância e Adolescência</h3><p>Guia amplo para pais, educadores e profissionais que cuidam de jovens.</p><div class="book-foot"><strong>R$ 39,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Saúde%20Mental%20na%20Infância%20e%20Adolescência%22%20(R%24%2039,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#0b2a4a,#c9a227)"><span class="cov-tag">KIT</span><span class="cov-icon">▤</span><span class="cov-title">Kit Saúde Mental na Escola</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Kit Saúde Mental na Escola</h3><p>Kit completo para quem atua com saúde mental no ambiente escolar.</p><div class="book-foot"><strong>R$ 39,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Kit%20Saúde%20Mental%20na%20Escola%22%20(R%24%2039,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#2a1a00,#c9a227)"><span class="cov-tag">KIT</span><span class="cov-icon">▦</span><span class="cov-title">Coleção 8 E-books</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Coleção 8 E-books</h3><p>Oito títulos do instituto reunidos numa coleção só, para estudar a fundo.</p><div class="book-foot"><strong>R$ 89,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Coleção%208%20E-books%22%20(R%24%2089,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+<article class="book"><div class="cover" style="background:linear-gradient(150deg,#7a1f1f,#c9a227)"><span class="cov-tag">KIT</span><span class="cov-icon">★</span><span class="cov-title">Super Promoção: 9 E-books</span><span class="cov-author">Instituto Maxwel Martins</span></div><div class="book-body"><h3>Super Promoção: 9 E-books</h3><p>Nove e-books por um valor promocional — a porta de entrada da biblioteca.</p><div class="book-foot"><strong>R$ 39,90</strong><a href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Quero%20o%20e-book%20%22Super%20Promoção:%209%20E-books%22%20(R%24%2039,90)." target="_blank" rel="noopener">Quero este →</a></div></div></article>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<span class="eyebrow">COMO FUNCIONA</span><h2>Começar leva menos de um minuto</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Preencha o formulário</h3><p>Nome, o que você procura, formato, dia e horário — só o que quiser compartilhar. Nenhum campo trava o envio.</p></div>
+<div class="step"><b>2</b><h3>Mensagem pronta</h3><p>Ao enviar, o WhatsApp abre com tudo organizado para o número do instituto: (11) 92628-1135.</p></div>
+<div class="step"><b>3</b><h3>Conversa direta</h3><p>Você fala com o instituto, tira dúvidas sobre turma, atendimento, consultoria ou e-book e combina os detalhes.</p></div>
+<div class="step"><b>4</b><h3>Próximo passo</h3><p>Vaga garantida na turma de janeiro, primeiro atendimento marcado ou e-book a caminho — sem burocracia.</p></div>
+</div></div></section>
+
+<section id="sobre"><div class="wrap"><div class="split" style="margin-top:0">
+<div class="panel dark"><p style="font-size:30px;font-family:Georgia,serif;line-height:1.4;color:#fff">“Formar psicólogos, cuidar de pessoas e produzir conhecimento acessível — é esse o trabalho do instituto, todos os dias.”</p><p style="margin-top:22px">Mentoria, supervisão, atendimento e uma biblioteca digital que já reúne vinte títulos para profissionais e famílias.</p></div>
+<div><span class="eyebrow">SOBRE</span><h2 style="margin-top:20px">Maxwel Gonçalves Martins</h2>
+<p class="lead">Psicólogo (CRP 06/98516) à frente do Instituto Maxwel Martins, com atuação em mentoria e supervisão clínica, atendimento psicológico de adolescentes, adultos e idosos, consultoria de carreira e acadêmica e produção de e-books de psicologia aplicada.</p>
+<ul class="check"><li>Instagram @instituto.maxwel.martins431</li><li>E-mail maxwel.gmartins@gmail.com</li><li>WhatsApp (11) 92628-1135</li><li>Turmas de janeiro online e presencial, individual e em grupo</li></ul></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<span class="eyebrow">DÚVIDAS FREQUENTES</span><h2>Perguntas de quem está chegando</h2>
+<div class="faq">
+<div><h3>As turmas de janeiro são online ou presenciais?</h3><p>Os dois formatos, e também individual ou em grupo. No formulário abaixo você indica o formato que prefere e a mensagem chega organizada no WhatsApp do instituto.</p></div>
+<div><h3>Como funciona a clínica social?</h3><p>São 12 vagas de atendimento psicológico social para adolescentes, adultos e idosos. Chame no WhatsApp (11) 92628-1135, conte um pouco da sua situação e o instituto explica como participar.</p></div>
+<div><h3>Como compro um e-book?</h3><p>Toque em “Quero este” no título desejado ou preencha o formulário escolhendo “E-book”. O pedido chega pronto no WhatsApp, com o título e o valor.</p></div>
+<div><h3>Sou estudante: a consultoria acadêmica serve para mim?</h3><p>Sim. A consultoria acadêmica apoia desde o TCC até projetos de pesquisa e escrita científica em psicologia.</p></div>
+</div></div></section>
+
+<section class="formsec" id="contato"><div class="wrap formgrid"><div>
+<span class="eyebrow">CONTATO</span><h2>Garanta sua vaga nas turmas de janeiro</h2>
+<p class="lead">Preencha o que quiser ao lado e envie: a mensagem chega pronta no WhatsApp do Instituto Maxwel Martins, com tudo organizado. Sem compromisso — é só o primeiro passo.</p>
+<div class="info-rows">
+<div><b>Turmas de janeiro abertas</b>Mentoria e supervisão online e presencial, individual e em grupo.</div>
+<div><b>Clínica social · 12 vagas</b>Atendimento para adolescentes, adultos e idosos.</div>
+<div><b>Direto no WhatsApp</b>(11) 92628-1135 · @instituto.maxwel.martins431 · maxwel.gmartins@gmail.com</div>
+</div></div>
+<form id="leadForm"><h3>Falar com o instituto</h3><p>Nenhum campo trava o envio — preencha só o que quiser compartilhar agora.</p>
+<div class="field"><label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Como posso te chamar?" autocomplete="name"></div>
+<div class="field"><label for="procura">O que você procura</label><select id="procura"><option value="">Selecione…</option><option>Mentoria / supervisão (turma de janeiro)</option><option>Atendimento psicológico</option><option>Clínica social (12 vagas)</option><option>E-book do catálogo</option><option>Consultoria de carreira</option><option>Consultoria acadêmica</option></select></div>
+<div class="field"><label for="formato">Formato</label><select id="formato"><option value="">Selecione…</option><option>Online</option><option>Presencial</option><option>Individual</option><option>Em grupo</option><option>Ainda não sei</option></select></div>
+<div class="field"><label for="dia">Dia preferido</label><input id="dia" type="text" placeholder="Ex.: terças, ou a partir de janeiro"></div>
+<div class="field"><label for="horario">Horário preferido</label><input id="horario" type="text" placeholder="Ex.: manhã, tarde ou 19h"></div>
+<div class="field"><label for="obs">Observações</label><textarea id="obs" placeholder="Conte um pouco do que você procura… (se for e-book, diga o título)"></textarea></div>
+<button type="submit">Enviar pelo WhatsApp</button></form>
+</div></section>
+
+<footer><div class="foot"><div><h3>Instituto Maxwel Martins</h3><p>Mentoria e supervisão, atendimento psicológico,<br>consultoria e biblioteca de e-books.</p></div>
+<div><p><a href="https://wa.me/5511926281135" target="_blank" rel="noopener">WhatsApp (11) 92628-1135</a><br>Instagram @instituto.maxwel.martins431<br><a href="mailto:maxwel.gmartins@gmail.com">maxwel.gmartins@gmail.com</a></p></div>
+<div><p>Turmas de janeiro abertas<br>Online e presencial · individual e em grupo<br>Clínica social · 12 vagas</p></div></div>
+<div class="foot-note"><span>Maxwel Gonçalves Martins · Psicólogo · CRP 06/98516</span><span>Turmas de janeiro — garanta sua vaga</span></div></footer>
+<a class="wa-float" href="https://wa.me/5511926281135?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Instituto%20Maxwel%20Martins%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp do instituto</a>
+<script>
+document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value.trim();};
+var linhas=['Olá! Vim pela página do Instituto Maxwel Martins.'];
+if(v('nome'))linhas.push('Nome: '+v('nome'));
+if(v('procura'))linhas.push('Procuro: '+v('procura'));
+if(v('formato'))linhas.push('Formato: '+v('formato'));
+if(v('dia'))linhas.push('Dia preferido: '+v('dia'));
+if(v('horario'))linhas.push('Horário preferido: '+v('horario'));
+if(v('obs'))linhas.push('Observações: '+v('obs'));
+window.open('https://wa.me/5511926281135?text='+encodeURIComponent(linhas.join('\n')),'_blank');});
+</script></body></html>
